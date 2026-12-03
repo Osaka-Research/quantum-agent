@@ -30,7 +30,27 @@ Autonomous AI agents exchange sensitive context, invoke privileged tools, and pe
 - **Node.js >= 24.0.0** (with native `ml-kem-*` and `ml-dsa-*` support in `node:crypto`)
 - **0 external dependencies**
 
-## Quick Start
+## One-Command Usage
+
+Run the full post-quantum multi-agent demo with a single command (no clone or install needed):
+
+```bash
+npx -y github:Osaka-Research/pq-agent demo
+```
+
+Or run any CLI command directly:
+
+```bash
+npx -y github:Osaka-Research/pq-agent keygen --name planner --role orchestrator --out ./keys
+```
+
+Install as a dependency in your project:
+
+```bash
+npm install github:Osaka-Research/pq-agent
+```
+
+### Local Development
 
 ```bash
 git clone https://github.com/Osaka-Research/pq-agent.git
