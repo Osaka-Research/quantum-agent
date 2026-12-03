@@ -322,7 +322,7 @@ test('AuditLog builds an ML-DSA signed hash chain and detects tampering or delet
 
 test('CLI end-to-end workflow: keygen, encrypt, decrypt, grant, sign-tool, verify-tool, vault', () => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'pq-agent-cli-'));
-  const cli = path.resolve('bin/pq-agent.js');
+  const cli = path.resolve('bin/quantum-agent.js');
   const runCli = (args) =>
     JSON.parse(execFileSync(process.execPath, [cli, ...args], { encoding: 'utf8' }));
 

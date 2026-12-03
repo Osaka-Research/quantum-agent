@@ -1,5 +1,5 @@
 {
-  "name": "pq-agent",
+  "name": "quantum-agent",
   "version": "1.0.0",
   "description": "Zero-dependency post-quantum cryptography SDK & CLI for AI agents (ML-KEM + X25519 hybrid encryption, ML-DSA identities, signed tool authorizations, encrypted memory vault, and tamper-evident audit logs).",
   "type": "module",
@@ -12,7 +12,7 @@
     }
   },
   "bin": {
-    "pq-agent": "./bin/pq-agent.js"
+    "quantum-agent": "./bin/quantum-agent.js"
   },
   "files": [
     "bin/",
@@ -47,6 +47,6 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Osaka-Research/pq-agent.git"
+    "url": "https://github.com/Osaka-Research/quantum-agent.git"
   }
 }

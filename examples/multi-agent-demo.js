@@ -17,7 +17,7 @@ function ms(start) {
   return `${(performance.now() - start).toFixed(2)} ms`;
 }
 
-console.log('=== pq-agent: Post-Quantum AI Agent Security Demo ===\n');
+console.log('=== quantum-agent: Post-Quantum AI Agent Security Demo ===\n');
 
 // 1. Generate post-quantum identities for two AI agents (NIST Level 3: ML-KEM-768 + ML-DSA-65 + X25519)
 let t = performance.now();

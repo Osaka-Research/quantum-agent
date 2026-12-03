@@ -13,20 +13,20 @@ import {
 } from '../src/index.js';
 
 function printHelp() {
-  console.log(`pq-agent — Post-Quantum Cryptography CLI for AI Agents
+  console.log(`quantum-agent — Post-Quantum Cryptography CLI for AI Agents
 Suite: Hybrid X25519 + ML-KEM (FIPS 203) + AES-256-GCM + ML-DSA (FIPS 204)
 
 Usage:
-  pq-agent keygen --name <name> [--role <role>] [--level L1|L3|L5] [--out <dir>] [--passphrase <pw>]
-  pq-agent verify-card --card <card.json>
-  pq-agent encrypt --from <sender.key.json> --to <recipient.card.json> --data <json-or-text> [--out <env.json>] [--passphrase <pw>]
-  pq-agent decrypt --key <recipient.key.json> --from-card <sender.card.json> --in <env.json> [--passphrase <pw>]
-  pq-agent grant --issuer <issuer.key.json> --subject <did> --tools <t1,t2> [--ttl <sec>] [--out <grant.json>] [--passphrase <pw>]
-  pq-agent sign-tool --agent <agent.key.json> --tool <name> --args <json> [--grant-id <id>] [--out <call.json>] [--passphrase <pw>]
-  pq-agent verify-tool --call <call.json> --agent-card <card.json> [--grant <grant.json> --issuer-card <card.json>]
-  pq-agent vault-put --key <agent.key.json> --vault <vault.json> --name <entry> --value <json-or-text> [--passphrase <pw>]
-  pq-agent vault-get --key <agent.key.json> --vault <vault.json> --name <entry> [--passphrase <pw>]
-  pq-agent demo
+  quantum-agent keygen --name <name> [--role <role>] [--level L1|L3|L5] [--out <dir>] [--passphrase <pw>]
+  quantum-agent verify-card --card <card.json>
+  quantum-agent encrypt --from <sender.key.json> --to <recipient.card.json> --data <json-or-text> [--out <env.json>] [--passphrase <pw>]
+  quantum-agent decrypt --key <recipient.key.json> --from-card <sender.card.json> --in <env.json> [--passphrase <pw>]
+  quantum-agent grant --issuer <issuer.key.json> --subject <did> --tools <t1,t2> [--ttl <sec>] [--out <grant.json>] [--passphrase <pw>]
+  quantum-agent sign-tool --agent <agent.key.json> --tool <name> --args <json> [--grant-id <id>] [--out <call.json>] [--passphrase <pw>]
+  quantum-agent verify-tool --call <call.json> --agent-card <card.json> [--grant <grant.json> --issuer-card <card.json>]
+  quantum-agent vault-put --key <agent.key.json> --vault <vault.json> --name <entry> --value <json-or-text> [--passphrase <pw>]
+  quantum-agent vault-get --key <agent.key.json> --vault <vault.json> --name <entry> [--passphrase <pw>]
+  quantum-agent demo
 `);
 }
 
@@ -252,11 +252,11 @@ async function main() {
     }
 
     default:
-      throw new Error(`Unknown command "${cmd}". Run "pq-agent --help" for usage.`);
+      throw new Error(`Unknown command "${cmd}". Run "quantum-agent --help" for usage.`);
   }
 }
 
 main().catch((err) => {
-  console.error(`[pq-agent error] ${err.code ? `${err.code}: ` : ''}${err.message}`);
+  console.error(`[quantum-agent error] ${err.code ? `${err.code}: ` : ''}${err.message}`);
   process.exitCode = 1;
 });

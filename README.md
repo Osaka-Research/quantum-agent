@@ -1,9 +1,9 @@
-# pq-agent
+# quantum-agent
 
 **Zero-dependency Post-Quantum Cryptography SDK & CLI for AI Agents.**
 
 ```bash
-npx -y github:Osaka-Research/pq-agent demo
+npx -y github:Osaka-Research/quantum-agent demo
 ```
 
 > Requires **Node.js >= 24.0.0** (uses native OpenSSL 3.5+ NIST **ML-KEM / FIPS 203** and **ML-DSA / FIPS 204** combined with classical **X25519**, with **0 external dependencies**).
@@ -12,17 +12,17 @@ npx -y github:Osaka-Research/pq-agent demo
 
 ```bash
 # Run any CLI command without cloning
-npx -y github:Osaka-Research/pq-agent keygen --name planner --role orchestrator --out ./keys
+npx -y github:Osaka-Research/quantum-agent keygen --name planner --role orchestrator --out ./keys
 
 # Or install as a dependency
-npm install github:Osaka-Research/pq-agent
+npm install github:Osaka-Research/quantum-agent
 ```
 
 ## Why Post-Quantum Security for AI Agents?
 
 Autonomous AI agents exchange sensitive context, invoke privileged tools, and persist long-lived memories. Classic RSA/ECDH channels are vulnerable to **"Harvest Now, Decrypt Later"** attacks, while unsigned tool invocations leave multi-agent pipelines exposed to impersonation and prompt-injection privilege escalation.
 
-`pq-agent` gives AI agents five composable primitives out of the box:
+`quantum-agent` gives AI agents five composable primitives out of the box:
 
 1. **Post-Quantum Agent Identity (`did:pq:...`) & Self-Signed Agent Cards**
    - Cryptographic DID derived from the agent's `ML-DSA` + `ML-KEM` + `X25519` public keys.
@@ -42,8 +42,8 @@ Autonomous AI agents exchange sensitive context, invoke privileged tools, and pe
 ## Local Development
 
 ```bash
-git clone https://github.com/Osaka-Research/pq-agent.git
-cd pq-agent
+git clone https://github.com/Osaka-Research/quantum-agent.git
+cd quantum-agent
 npm test
 npm run demo
 ```
@@ -63,7 +63,7 @@ import {
   verifyAgentCard,
   verifyAuditLog,
   verifyToolExecution,
-} from 'pq-agent';
+} from 'quantum-agent';
 
 // 1. Create post-quantum identities (default: L3 -> ML-KEM-768 + ML-DSA-65 + X25519)
 const planner = AgentIdentity.generate({ name: 'planner', role: 'orchestrator' });
@@ -128,27 +128,27 @@ verifyAuditLog(audit.toJSON(), [plannerCard, workerCard]);
 
 ```bash
 # Generate agent keys & public Agent Card
-node bin/pq-agent.js keygen --name planner --role orchestrator --out ./keys
-node bin/pq-agent.js keygen --name worker --role executor --out ./keys
+node bin/quantum-agent.js keygen --name planner --role orchestrator --out ./keys
+node bin/quantum-agent.js keygen --name worker --role executor --out ./keys
 
 # Verify an Agent Card
-node bin/pq-agent.js verify-card --card ./keys/worker.card.json
+node bin/quantum-agent.js verify-card --card ./keys/worker.card.json
 
 # Encrypt & sign a message from planner -> worker
-node bin/pq-agent.js encrypt \
+node bin/quantum-agent.js encrypt \
   --from ./keys/planner.key.json \
   --to ./keys/worker.card.json \
   --data '{"task":"audit repo"}' \
   --out ./envelope.json
 
 # Decrypt & verify as worker
-node bin/pq-agent.js decrypt \
+node bin/quantum-agent.js decrypt \
   --key ./keys/worker.key.json \
   --from-card ./keys/planner.card.json \
   --in ./envelope.json
 
 # Run full interactive multi-agent demo
-node bin/pq-agent.js demo
+node bin/quantum-agent.js demo
 ```
 
 ## Cryptographic Design
