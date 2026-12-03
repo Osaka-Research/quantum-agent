@@ -3,7 +3,7 @@
 **Zero-dependency Post-Quantum Cryptography SDK & CLI for AI Agents.**
 
 ```bash
-npx -y github:Osaka-Research/quantum-agent demo
+npx quantum-agent demo
 ```
 
 > Requires **Node.js >= 24.0.0** (uses native OpenSSL 3.5+ NIST **ML-KEM / FIPS 203** and **ML-DSA / FIPS 204** combined with classical **X25519**, with **0 external dependencies**).
@@ -11,11 +11,11 @@ npx -y github:Osaka-Research/quantum-agent demo
 ### Quick Install & Direct CLI
 
 ```bash
-# Run any CLI command without cloning
-npx -y github:Osaka-Research/quantum-agent keygen --name planner --role orchestrator --out ./keys
+# Run any CLI command without installing
+npx quantum-agent keygen --name planner --role orchestrator --out ./keys
 
 # Or install as a dependency
-npm install github:Osaka-Research/quantum-agent
+npm install quantum-agent
 ```
 
 ## Why Post-Quantum Security for AI Agents?

@@ -12,7 +12,7 @@
     }
   },
   "bin": {
-    "quantum-agent": "./bin/quantum-agent.js"
+    "quantum-agent": "bin/quantum-agent.js"
   },
   "files": [
     "bin/",
@@ -47,6 +47,6 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Osaka-Research/quantum-agent.git"
+    "url": "git+https://github.com/Osaka-Research/quantum-agent.git"
   }
 }
