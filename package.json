@@ -1,0 +1,52 @@
+{
+  "name": "pq-agent",
+  "version": "1.0.0",
+  "description": "Zero-dependency post-quantum cryptography SDK & CLI for AI agents (ML-KEM + X25519 hybrid encryption, ML-DSA identities, signed tool authorizations, encrypted memory vault, and tamper-evident audit logs).",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "bin": {
+    "pq-agent": "./bin/pq-agent.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "types/",
+    "examples/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "demo": "node examples/multi-agent-demo.js"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "keywords": [
+    "post-quantum",
+    "pqc",
+    "ml-kem",
+    "ml-dsa",
+    "kyber",
+    "dilithium",
+    "ai-agents",
+    "agent-security",
+    "a2a",
+    "cryptography",
+    "hybrid-encryption",
+    "zero-dependency"
+  ],
+  "author": "Osaka Research",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Osaka-Research/pq-agent.git"
+  }
+}
