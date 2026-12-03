@@ -2,7 +2,21 @@
 
 **Zero-dependency Post-Quantum Cryptography SDK & CLI for AI Agents.**
 
-Built directly on Node.js 24's native OpenSSL 3.5+ NIST Post-Quantum Cryptography primitives — **ML-KEM (FIPS 203)** and **ML-DSA (FIPS 204)** — combined with classical **X25519** in a hybrid defense-in-depth architecture.
+```bash
+npx -y github:Osaka-Research/pq-agent demo
+```
+
+> Requires **Node.js >= 24.0.0** (uses native OpenSSL 3.5+ NIST **ML-KEM / FIPS 203** and **ML-DSA / FIPS 204** combined with classical **X25519**, with **0 external dependencies**).
+
+### Quick Install & Direct CLI
+
+```bash
+# Run any CLI command without cloning
+npx -y github:Osaka-Research/pq-agent keygen --name planner --role orchestrator --out ./keys
+
+# Or install as a dependency
+npm install github:Osaka-Research/pq-agent
+```
 
 ## Why Post-Quantum Security for AI Agents?
 
@@ -25,32 +39,7 @@ Autonomous AI agents exchange sensitive context, invoke privileged tools, and pe
 5. **Tamper-Evident Post-Quantum Audit Log**
    - Append-only SHA-256 hash-chained log where every agent action is signed with ML-DSA.
 
-## Requirements
-
-- **Node.js >= 24.0.0** (with native `ml-kem-*` and `ml-dsa-*` support in `node:crypto`)
-- **0 external dependencies**
-
-## One-Command Usage
-
-Run the full post-quantum multi-agent demo with a single command (no clone or install needed):
-
-```bash
-npx -y github:Osaka-Research/pq-agent demo
-```
-
-Or run any CLI command directly:
-
-```bash
-npx -y github:Osaka-Research/pq-agent keygen --name planner --role orchestrator --out ./keys
-```
-
-Install as a dependency in your project:
-
-```bash
-npm install github:Osaka-Research/pq-agent
-```
-
-### Local Development
+## Local Development
 
 ```bash
 git clone https://github.com/Osaka-Research/pq-agent.git
